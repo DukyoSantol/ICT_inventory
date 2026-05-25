@@ -1,0 +1,34 @@
+<?php
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+*/
+
+Route::middleware(['auth:sanctum'])->group(function () {
+
+    // User info
+    Route::get('/user', function (Request $request) {
+        return $request->user();
+    });
+
+    // Products
+    Route::apiResource('products', \App\Http\Controllers\Api\ProductApiController::class);
+
+    // Inventory
+    Route::get('inventory', [\App\Http\Controllers\Api\InventoryApiController::class, 'index']);
+    Route::post('inventory/adjust', [\App\Http\Controllers\Api\InventoryApiController::class, 'adjust']);
+
+    // Orders
+    Route::apiResource('orders', \App\Http\Controllers\Api\OrderApiController::class);
+
+    // Dashboard stats
+    Route::get('dashboard/stats', [\App\Http\Controllers\Api\DashboardApiController::class, 'stats']);
+    Route::get('dashboard/low-stock', [\App\Http\Controllers\Api\DashboardApiController::class, 'lowStock']);
+    Route::get('dashboard/recent-orders', [\App\Http\Controllers\Api\DashboardApiController::class, 'recentOrders']);
+
+});
